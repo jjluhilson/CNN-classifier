@@ -76,6 +76,8 @@ The results are individual coursework runs, without repeated-seed estimates. PyT
 ```text
 .
 ├── README.md
+├── predict.py                # Classify an image with the best saved model
+├── sample_images/            # Ten example food images
 ├── dl_cw_1.ipynb              # Coursework, analysis, and saved outputs
 ├── requirements.txt          # Original pinned coursework dependencies
 ├── experiments/
@@ -104,12 +106,31 @@ The original submission checkpoint is retained as `checkpoints/model.pt` (which 
 
 ## Running the project
 
-Use **Python 3.10 or newer** and run the following commands from the repository root. A CUDA-capable GPU is recommended for training.
+Use **Python 3.10 or newer** and run the following commands from the repository root.
 
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
+```
+
+### Classify an image
+
+Run [predict.py](predict.py) with the path to a food image:
+
+```bash
+python predict.py sample_images/hot_dog.jpg
+```
+
+This loads `checkpoints/resnet50_30_epochs.pt` and prints the predicted food class and its model probability. It uses the same preprocessing as the test evaluation and runs on a CUDA GPU when available, otherwise on the CPU. Prediction does not require downloading Food-101 or running the notebook.
+
+The ten bundled images include two hot dogs and eight other food classes, which will all return correct predictions. To test with other images replace the sample path in the command above. For more Food-101 images, follow the **Downloading food-101 dataset** section in the [coursework notebook](dl_cw_1.ipynb).
+
+### Notebook and training
+
+To open the coursework notebook:
+
+```bash
 python -m pip install jupyterlab
 git submodule update --init icl_dl_cw2_utils
 python -m jupyterlab dl_cw_1.ipynb
@@ -117,7 +138,7 @@ python -m jupyterlab dl_cw_1.ipynb
 
 The notebook's existing outputs can be read without downloading data or retraining. Its default `LABS` branch now uses the repository root; the original Colab branch remains available for a separately configured Google Drive environment.
 
-To run experiments:
+To run experiments, a CUDA-capable GPU is recommended for training:
 
 1. Run the notebook's **Downloading food-101 dataset** cells to download, extract, and prepare the original train/test split. The scripts expect `food-101/train/<class>/`, `food-101/test/<class>/`, and `food-101/meta/labels.txt` under the repository root. Datasets are excluded from Git.
 2. For evaluation of the saved best model, run the data/model definitions and evaluation helper cells, then **Load the saved weights into the model** and **Network Performance**. Skip **Actual training** to avoid retraining. The synthetic hot dog dataset is downloaded separately by its evaluation cell.
