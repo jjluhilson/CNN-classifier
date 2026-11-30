@@ -1,6 +1,6 @@
 # Food-101 Classification with Custom ResNets
 
-A PyTorch computer vision project developed for the deep learning course at Imperial College London. The work covers implementing core tensor operations, training residual networks from scratch, and evaluating generalisation across real food photographs and synthetic images.
+A PyTorch computer vision project developed for the deep learning course at Imperial College London. I implemented the coursework's tensor operation exercises, adapted and trained residual networks from scratch on Food-101, and evaluated the best model on synthetic hot dog images.
 
 The best model achieved **74.86% top-1 test accuracy across 101 food classes**, compared with a baseline of **13.49%** achieved with a basic ResNet-18 model. It uses a custom ResNet-50 trained for 30 epochs with data augmentation and **no pretrained weights**.
 
@@ -8,7 +8,7 @@ The best model achieved **74.86% top-1 test accuracy across 101 food classes**, 
 
 ## Results
 
-The models were evaluated on the **25,250-image Food-101 test split**. Hot dog recall is measured on its 250 hot dog images.
+The models were evaluated on the **25,250-image Food-101 test split**. Hot dog recall is measured on its 250 hot dog images to compare performance on real photographs with the coursework's synthetic hot dog dataset.
 
 | Experiment | Top-1 test accuracy | Hot dog recall | Checkpoint |
 | :--- | ---: | ---: | :--- |
@@ -24,7 +24,7 @@ The final model correctly classified **18,902 of 25,250** test images, including
 
 ### Generalisation to synthetic hot dogs
 
-Hot dog recall fell from **68.40%** on real Food-101 images to **35.70% (357 of 1,000)** on synthetic images, a **32.70 percentage point** drop. The synthetic set contains only hot dogs, and shows a substantial generalisation gap despite dataset augmentation.
+Hot dog recall fell from **68.40%** on Food-101 images to **35.70% (357 of 1,000)** on synthetic hot dog images. The **32.70 percentage point** drop highlights a substantial generalisation gap despite dataset augmentation.
 
 ## Approach
 
@@ -115,15 +115,7 @@ Datasets are excluded from Git. A CUDA GPU is recommended for full evaluation an
 ### Evaluate the saved checkpoint
 
 1. After preparing the data, run the Part 2 cells up to **Actual training**, including the data loaders, **Define ResNet-50**, and evaluation helpers. Part 1 is not required for classifier evaluation.
-2. Skip **Actual training**. In **Load the saved weights into the model**, use this CPU/GPU-compatible version of the loading cell:
-
-   ```python
-   model = MyResNet()
-   checkpoint = os.path.join(content_path, 'checkpoints', 'resnet50_30_epochs.pt')
-   model.load_state_dict(torch.load(checkpoint, map_location=device, weights_only=True))
-   model = model.to(device=device)
-   ```
-
+2. Skip **Actual training** and run **Load the saved weights into the model** to load the supplied checkpoint on CPU or CUDA.
 3. Run **Network Performance** to evaluate `loader_test`. Expected result: **18,902 / 25,250** correct (**74.86%**). The helper prints “val set” for every loader.
 4. Optionally run **Q2.2: Out of distribution evaluation**. Its dataset loader downloads the synthetic hot dog data separately.
 
