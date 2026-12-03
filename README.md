@@ -18,8 +18,6 @@ The models were evaluated on the **25,250-image Food-101 test split**. Hot dog r
 | Custom ResNet-50, 20 epochs | 69.18% | 61.60% | [resnet50_20_epochs.pt](checkpoints/resnet50_20_epochs.pt) |
 | **Custom ResNet-50, 30 epochs** | **74.86%** | **68.40%** | [resnet50_30_epochs.pt](checkpoints/resnet50_30_epochs.pt) |
 
-![Recorded Food-101 test accuracy and hot dog recall for each experiment](results/figures/model_comparison.png)
-
 The final model correctly classified **18,902 of 25,250** test images, including **171 of 250** hot dogs. Its top-1 accuracy was **61.37 percentage points** [above the baseline](results/test_accuracies.txt).
 
 ### Generalisation to synthetic hot dogs
